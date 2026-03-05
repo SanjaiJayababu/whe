@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Weather Now</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="app-header">
+        <h1>Weather Now</h1>
+        <p>Check current weather for any city.</p>
+      </header>
+
+      <main class="app-main">
+        <div class="globe-wrapper">
+          <div class="globe-orbit">
+            <div class="globe" id="globe">
+              <div class="globe-overlay"></div>
+            </div>
+          </div>
+
+          <form id="weather-form" class="search">
+            <input
+              type="text"
+              id="city-input"
+              class="search-input"
+              placeholder="Search a city (e.g. Tokyo)"
+              autocomplete="off"
+              required
+            />
+            <button type="submit" class="search-button">Search</button>
+          </form>
+        </div>
+
+        <section id="status" class="status" aria-live="polite"></section>
+
+        <section id="weather-card" class="weather-card hidden">
+          <div class="weather-main">
+            <div>
+              <h2 id="city-name" class="city-name"></h2>
+              <p id="weather-description" class="weather-description"></p>
+            </div>
+            <div class="weather-temp">
+              <span id="temperature" class="temperature"></span>
+            </div>
+          </div>
+
+          <div class="weather-details">
+            <div class="detail">
+              <span class="detail-label">Humidity</span>
+              <span id="humidity" class="detail-value"></span>
+            </div>
+            <div class="detail">
+              <span class="detail-label">Feels like</span>
+              <span id="feels-like" class="detail-value"></span>
+            </div>
+            <div class="detail">
+              <span class="detail-label">Wind</span>
+              <span id="wind" class="detail-value"></span>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        <small>
+          Data from
+          <a href="https://www.weatherapi.com/" target="_blank" rel="noreferrer"
+            >WeatherAPI.com</a
+          >. Replace `API_KEY` in `script.js` with your own key.
+        </small>
+      </footer>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
+

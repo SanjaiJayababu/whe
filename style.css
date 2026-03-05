@@ -1,0 +1,402 @@
+:root {
+  --bg: #050816;
+  --bg-elevated: rgba(15, 23, 42, 0.9);
+  --accent: #38bdf8;
+  --accent-soft: rgba(56, 189, 248, 0.12);
+  --text: #e5e7eb;
+  --muted: #9ca3af;
+  --danger: #fecaca;
+  --radius-lg: 18px;
+  --radius-md: 12px;
+  --shadow-soft: 0 18px 45px rgba(15, 23, 42, 0.75);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+    "Segoe UI", sans-serif;
+  color: var(--text);
+  background: radial-gradient(circle at top, #1e293b 0, #020617 45%, #000 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.app {
+  width: 100%;
+  max-width: 900px;
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.96), #020617);
+  border-radius: 28px;
+  box-shadow: var(--shadow-soft);
+  border: 1px solid rgba(148, 163, 184, 0.15);
+  padding: 28px 26px 22px;
+  position: relative;
+  overflow: hidden;
+}
+
+.app::before {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  background:
+    radial-gradient(circle at 0 0, rgba(56, 189, 248, 0.12), transparent 55%),
+    radial-gradient(circle at 100% 0, rgba(129, 140, 248, 0.16), transparent 55%);
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+.app-header,
+.app-main,
+.app-footer {
+  position: relative;
+  z-index: 1;
+}
+
+.app-header {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+
+.app-header h1 {
+  font-size: 1.9rem;
+  letter-spacing: 0.03em;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.app-header h1::after {
+  content: "";
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 30% 25%, #facc15, #f97316);
+  box-shadow: 0 0 32px rgba(251, 191, 36, 0.7);
+}
+
+.app-header p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.app-main {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.globe-wrapper {
+  position: relative;
+  padding-top: 26px;
+  padding-bottom: 18px;
+}
+
+.globe-orbit {
+  position: absolute;
+  inset: -40px -40px auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  opacity: 0.9;
+}
+
+.globe {
+  width: 260px;
+  height: 260px;
+  border-radius: 999px;
+  background:
+    radial-gradient(circle at 30% 25%, #4ade80, #22c55e 35%, #14532d 70%, #022c22 100%),
+    radial-gradient(circle at 70% 35%, rgba(59, 130, 246, 0.9), rgba(15, 23, 42, 1));
+  box-shadow:
+    0 0 40px rgba(34, 197, 94, 0.5),
+    0 0 90px rgba(59, 130, 246, 0.35);
+  position: relative;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  animation: globe-spin 26s linear infinite;
+}
+
+.globe-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.32), transparent 55%),
+    radial-gradient(circle at 80% 70%, rgba(15, 23, 42, 0.85), transparent 65%);
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+.globe::before {
+  content: "";
+  position: absolute;
+  inset: 16%;
+  border-radius: inherit;
+  border: 1px solid rgba(148, 163, 184, 0.4);
+  box-shadow:
+    0 0 0 1px rgba(15, 23, 42, 0.5) inset,
+    0 0 35px rgba(8, 47, 73, 0.8) inset;
+}
+
+.globe::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-image:
+    radial-gradient(circle at 0 50%, transparent 57%, rgba(15, 23, 42, 0.8) 59%, transparent 61%),
+    radial-gradient(circle at 100% 50%, transparent 57%, rgba(15, 23, 42, 0.8) 59%, transparent 61%);
+  opacity: 0.45;
+  mix-blend-mode: soft-light;
+  pointer-events: none;
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(15, 23, 42, 0.9);
+  border-radius: 999px;
+  padding: 6px 6px 6px 14px;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  box-shadow:
+    0 18px 35px rgba(15, 23, 42, 0.95),
+    0 0 40px rgba(56, 189, 248, 0.2);
+  position: relative;
+  z-index: 2;
+}
+
+.search-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+  font-size: 0.96rem;
+}
+
+.search-input::placeholder {
+  color: rgba(148, 163, 184, 0.8);
+}
+
+.search-button {
+  border: none;
+  border-radius: 999px;
+  padding: 9px 18px;
+  background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+  color: #0b1120;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  box-shadow: 0 12px 28px rgba(56, 189, 248, 0.45);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+}
+
+.search-button:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+  box-shadow: 0 18px 40px rgba(56, 189, 248, 0.6);
+}
+
+.search-button:active {
+  transform: translateY(0);
+  box-shadow: 0 8px 20px rgba(56, 189, 248, 0.4);
+}
+
+.status {
+  min-height: 20px;
+  font-size: 0.9rem;
+  color: var(--muted);
+  padding: 0 6px;
+}
+
+.status.error {
+  color: var(--danger);
+}
+
+.status.loading {
+  color: var(--accent);
+}
+
+.weather-card {
+  margin-top: 4px;
+  background: radial-gradient(circle at 0 0, rgba(56, 189, 248, 0.16), transparent 60%),
+    var(--bg-elevated);
+  border-radius: var(--radius-lg);
+  padding: 18px 18px 16px;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.9);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  backdrop-filter: blur(18px);
+}
+
+.weather-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.city-name {
+  margin: 0 0 4px;
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.weather-description {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+  text-transform: capitalize;
+}
+
+.weather-temp {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.temperature {
+  font-size: 2.4rem;
+  font-weight: 600;
+}
+
+.temperature::after {
+  content: "°C";
+  font-size: 1.1rem;
+  margin-left: 4px;
+  color: var(--muted);
+}
+
+.weather-details {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.detail {
+  background: radial-gradient(circle at top, var(--accent-soft), transparent 70%);
+  border-radius: var(--radius-md);
+  padding: 9px 10px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.detail-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.detail-value {
+  font-size: 0.98rem;
+}
+
+.detail-value span.unit {
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin-left: 2px;
+}
+
+.app-footer {
+  margin-top: 16px;
+  font-size: 0.75rem;
+  color: var(--muted);
+  text-align: right;
+}
+
+.app-footer a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.app-footer a:hover {
+  text-decoration: underline;
+}
+
+.hidden {
+  display: none;
+}
+
+@keyframes globe-spin {
+  0% {
+    transform: translateY(6px) rotate3d(0, 1, 0, 0deg);
+  }
+  50% {
+    transform: translateY(-4px) rotate3d(0.15, 1, 0, 180deg);
+  }
+  100% {
+    transform: translateY(6px) rotate3d(0, 1, 0, 360deg);
+  }
+}
+
+@media (max-width: 640px) {
+  body {
+    padding: 18px 14px;
+  }
+
+  .app {
+    padding: 20px 18px 18px;
+    border-radius: 22px;
+  }
+
+  .app-header {
+    margin-bottom: 12px;
+  }
+
+  .app-header h1 {
+    font-size: 1.6rem;
+  }
+
+  .search {
+    padding: 6px 6px 6px 12px;
+  }
+
+  .globe-orbit {
+    inset: -10px -60px auto;
+  }
+
+  .globe {
+    width: 220px;
+    height: 220px;
+  }
+
+  .search-button {
+    padding-inline: 14px;
+  }
+
+  .weather-main {
+    align-items: flex-start;
+  }
+
+  .temperature {
+    font-size: 2.1rem;
+  }
+
+  .weather-details {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
